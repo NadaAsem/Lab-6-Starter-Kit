@@ -18,7 +18,7 @@ for attempt in range(40):
         status, data = call('/health')
         break
     except (urllib.error.URLError, ConnectionResetError, TimeoutError):
-    time.sleep(.25)
+        time.sleep(.25)
 else:
     raise SystemExit('FAIL: service did not start')
 assert status == 200, 'FAIL: process health'
